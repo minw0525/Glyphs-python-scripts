@@ -1,10 +1,11 @@
 # 외부 구성 요소
 
-MW Proof에 포함한 외부 코드와 데이터의 라이선스 전문은 플러그인 번들에 함께 배포합니다.
+각 플러그인에 포함한 외부 코드와 데이터의 라이선스 전문은 해당 번들에 함께 배포합니다.
 
 | 구성 요소 | 용도 | 라이선스 및 고지 |
 | --- | --- | --- |
 | GlyphsSDK | Glyphs 3 플러그인 로더 | [Apache 2.0](MW%20Proof/MW%20Proof.glyphsPlugin/Contents/Resources/GlyphsSDK-LICENSE.txt) |
+| [Sync Metrics Keys](MW%20Sync%20Metrics/UPSTREAM.md) | MW Sync Metrics 원본 | [LGPL v3](MW%20Sync%20Metrics/LICENSE) · [변경 사항과 출처](MW%20Sync%20Metrics/README.md#origin-and-license) |
 | HarfBuzz 15.0.0 | OpenType 조판과 글리프 윤곽 | [HarfBuzz](MW%20Proof/MW%20Proof.glyphsPlugin/Contents/Resources/vendor/HarfBuzz-LICENSE.txt) |
 | harfbuzzjs 1.6.4 | JavaScript 바인딩 | [harfbuzzjs](MW%20Proof/MW%20Proof.glyphsPlugin/Contents/Resources/vendor/harfbuzzjs-LICENSE.txt) |
 | Emscripten | WebAssembly 빌드와 런타임 | [Emscripten](MW%20Proof/MW%20Proof.glyphsPlugin/Contents/Resources/vendor/Emscripten-LICENSE.txt) |
