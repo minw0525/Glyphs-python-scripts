@@ -155,6 +155,10 @@ Glyphs 3.5.1의 Python 3.11과 fontTools 모듈에서 확인했습니다. 다른
 - `Contents/MacOS/plugin`은 [공식 GlyphsSDK의 Glyphs3 General Plugin 로더](https://github.com/schriftgestalt/GlyphsSDK/tree/Glyphs3/Python%20Templates/General%20Plugin)입니다. Apache 2.0 라이선스는 Resources/GlyphsSDK-LICENSE.txt에 포함했습니다.
 - [Morisawa Proofing Tool](https://github.com/morisawausa/ProofingTool)의 템플릿과 출력 흐름을 참고했습니다. 조판과 편집 코드는 새로 작성했습니다.
 
+## 라이선스
+
+Minwoo Park가 작성한 MW Proof 코드에는 [MIT 라이선스](../LICENSE)를 적용합니다. [외부 구성 요소](../THIRD_PARTY_NOTICES.md)에는 각 라이선스가 적용됩니다. 플러그인 번들의 `Contents/Resources`에 라이선스 원문이 포함되어 있습니다.
+
 ## 검증 기록
 
 - 0.9.0의 `tests/shaping.js`는 가로·회전 라틴 커닝, 합자 내부 커서, 가로묶기, 줄 경계, SVG 재사용과 확대 독립성을 검사합니다. 별도 WebKit 창에서 맑은 고딕 24pt ‘AVATAR To Wa Yo’의 가로·회전 라틴 폭은 커닝을 켜면 193.16pt, 끄면 205.83pt로 `hb-shape` 결과와 일치했습니다.

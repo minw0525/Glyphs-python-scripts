@@ -18,4 +18,10 @@ Glyphs에서 글꼴을 만들고 교정할 때 사용하는 macOS 도구 모음�
 
 ![MW Proof에서 가로쓰기와 세로쓰기를 함께 확인하는 화면](MW%20Proof/Examples/HarfBuzz.png)
 
-[플러그인 소스](MW%20Proof/MW%20Proof.glyphsPlugin/Contents/Resources/) · [테스트](MW%20Proof/tests/) · [외부 구성 요소와 라이선스](THIRD_PARTY_NOTICES.md)
+[플러그인 소스](MW%20Proof/MW%20Proof.glyphsPlugin/Contents/Resources/) · [테스트](MW%20Proof/tests/)
+
+## 라이선스와 출처
+
+Minwoo Park가 이 저장소에 작성한 코드에는 [MIT 라이선스](LICENSE)를 적용합니다. 외부 코드와 데이터에는 각각의 이용 조건이 적용됩니다.
+
+[외부 구성 요소와 라이선스](THIRD_PARTY_NOTICES.md)
