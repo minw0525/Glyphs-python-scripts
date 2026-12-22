@@ -1,5 +1,7 @@
 # MW Proof 0.9.0
 
+한국어 · [English](README.en.md)
+
 Glyphs 3에서 작업 중인 글꼴을 단면이나 맞쪽에 가로·세로로 조판하고 실제 크기로 출력하는 macOS 플러그인입니다.
 
 [설치용 ZIP 다운로드](https://raw.githubusercontent.com/minw0525/Glyphs-python-scripts/main/MW%20Proof/Releases/MW-Proof-0.9.0-Glyphs3.zip) · [설치 방법](#설치-및-소스) · [예제 프리셋](Examples/) · [변경 기록](#검증-기록)

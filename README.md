@@ -1,5 +1,7 @@
 # Glyphs Python Scripts
 
+한국어 · [English](README.en.md)
+
 Glyphs에서 글꼴을 만들고 교정할 때 사용하는 macOS 도구 모음입니다.
 
 | 프로그램 | 도구 | 다운로드 | 문서 |
