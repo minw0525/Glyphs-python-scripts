@@ -1,0 +1,15 @@
+--- a/src/hb-ot-shape.cc
++++ b/src/hb-ot-shape.cc
+@@ -675,6 +675,12 @@
+ #ifndef HB_NO_VERTICAL
+   if (HB_DIRECTION_IS_VERTICAL (c->target_direction) && !c->plan->has_vert)
+   {
++    // MW Proof: an explicit substitution setting must show the font's own lookup.
++    for (unsigned int i = 0; i < c->num_user_features; i++) {
++      hb_tag_t tag = c->user_features[i].tag;
++      if (tag == HB_TAG ('v','e','r','t') || tag == HB_TAG ('v','r','t','2'))
++        return;
++    }
+     for (unsigned int i = 0; i < count; i++) {
+       hb_codepoint_t codepoint = hb_unicode_funcs_t::vertical_char_for (info[i].codepoint);
+       if (unlikely (codepoint != info[i].codepoint && c->font->has_glyph (codepoint)))

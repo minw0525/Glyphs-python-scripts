@@ -1,0 +1,13 @@
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+.code-review-graph/
+*.glyphs
+*.glyphspackage/
+*.ufo/
+*.ttf
+*.otf
+*.woff*
+MW Proof/Releases/*.zip
+!MW Proof/Releases/MW-Proof-0.9.0-Glyphs3.zip

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "frames": [
+    {
+      "x": 20,
+      "y": 20,
+      "w": 170,
+      "h": 22,
+      "size": 34,
+      "leading": 46,
+      "tracking": 0,
+      "direction": "horizontal-tb",
+      "align": "start",
+      "wrap": "normal",
+      "ot": {},
+      "text": "글줄 사이의 빛"
+    },
+    {
+      "x": 20,
+      "y": 52,
+      "w": 170,
+      "h": 50,
+      "size": 13,
+      "leading": 22,
+      "tracking": 0,
+      "direction": "horizontal-tb",
+      "align": "start",
+      "wrap": "normal",
+      "ot": {},
+      "text": "해가 지기 전, 창가에 앉아 책을 펼쳤다. 종이 위로 비스듬히 들어온 빛이 글줄 사이에 머물렀다. 한 페이지를 천천히 읽고 나니 건너편 건물의 유리창이 온통 붉었다. 해가 지기 전, 창가에 앉아 책을 펼쳤다. 종이 위로 비스듬히 들어온 빛이 글줄 사이에 머물렀다. 한 페이지를 천천히 읽고 나니 건너편 건물의 유리창이 온통 붉었다."
+    },
+    {
+      "x": 20,
+      "y": 114,
+      "w": 170,
+      "h": 41,
+      "size": 21,
+      "leading": 30,
+      "tracking": 0,
+      "direction": "horizontal-tb",
+      "align": "start",
+      "wrap": "normal",
+      "ot": {},
+      "text": "AVATAR   To Wa Yo   Type & Form\nThe quick brown fox jumps over the lazy dog."
+    },
+    {
+      "x": 20,
+      "y": 169,
+      "w": 170,
+      "h": 106,
+      "size": 15,
+      "leading": 26,
+      "tracking": 0,
+      "direction": "vertical-rl",
+      "align": "start",
+      "wrap": "normal",
+      "ot": {},
+      "text": "《글줄 사이의 빛》  12월의 기록\n해가 지기 전, 창가에 앉아 책을 펼쳤다. 종이 위로 비스듬히 들어온 빛이 글줄 사이에 머물렀다. 한 페이지를 천천히 읽고 나니 건너편 건물의 유리창이 온통 붉었다.\n해가 지기 전, 창가에 앉아 책을 펼쳤다. 종이 위로 비스듬히 들어온 빛이 글줄 사이에 머물렀다. 한 페이지를 천천히 읽고 나니 건너편 건물의 유리창이 온통 붉었다."
+    }
+  ]
+}

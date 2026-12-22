@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "frames": [
+    {
+      "x": 20,
+      "y": 19,
+      "w": 170,
+      "h": 12,
+      "size": 11,
+      "leading": 16,
+      "tracking": 70,
+      "direction": "horizontal-tb",
+      "align": "start",
+      "wrap": "normal",
+      "ot": {},
+      "text": "서울의 시간     /     SEOUL     23:57 — 00:12",
+      "axes": {
+        "wght": 560
+      }
+    },
+    {
+      "x": 20,
+      "y": 36,
+      "w": 170,
+      "h": 24,
+      "size": 38,
+      "leading": 52,
+      "tracking": -20,
+      "direction": "horizontal-tb",
+      "align": "start",
+      "wrap": "normal",
+      "ot": {},
+      "text": "다리를 건너는 동안",
+      "axes": {
+        "wght": 790
+      }
+    },
+    {
+      "x": 20,
+      "y": 65,
+      "w": 170,
+      "h": 42,
+      "size": 14,
+      "leading": 23,
+      "tracking": 0,
+      "direction": "horizontal-tb",
+      "align": "start",
+      "wrap": "normal",
+      "ot": {},
+      "text": "밤 열두 시, 막차가 한강을 건넜다. 차창에 비친 얼굴 너머로 아파트의 불빛이 길게 이어진다. 다리를 건너는 3분 동안 맞은편 전동차가 지나가고 강물 위의 불빛이 두 줄로 갈라졌다. 다음 역에서 내릴 사람이 하나둘 자리에서 일어났다.",
+      "axes": {
+        "wght": 340
+      }
+    },
+    {
+      "x": 20,
+      "y": 107,
+      "w": 170,
+      "h": 42,
+      "size": 14,
+      "leading": 23,
+      "tracking": 0,
+      "direction": "horizontal-tb",
+      "align": "start",
+      "wrap": "normal",
+      "ot": {},
+      "text": "밤 열두 시, 막차가 한강을 건넜다. 차창에 비친 얼굴 너머로 아파트의 불빛이 길게 이어진다. 다리를 건너는 3분 동안 맞은편 전동차가 지나가고 강물 위의 불빛이 두 줄로 갈라졌다. 다음 역에서 내릴 사람이 하나둘 자리에서 일어났다.",
+      "axes": {
+        "wght": 650
+      }
+    },
+    {
+      "x": 20,
+      "y": 158,
+      "w": 80,
+      "h": 116,
+      "size": 15,
+      "leading": 24,
+      "tracking": 0,
+      "direction": "vertical-rl",
+      "align": "start",
+      "wrap": "normal",
+      "ot": {},
+      "text": "12월 21일  밤 11시 57분\n밤 열두 시, 막차가 한강을 건넜다. 차창에 비친 얼굴 너머로 아파트의 불빛이 길게 이어진다. 다리를 건너는 3분 동안 맞은편 전동차가 지나가고 강물 위의 불빛이 두 줄로 갈라졌다. 다음 역에서 내릴 사람이 하나둘 자리에서 일어났다.",
+      "axes": {
+        "wght": 340
+      },
+      "digits": 2
+    },
+    {
+      "x": 110,
+      "y": 158,
+      "w": 80,
+      "h": 116,
+      "size": 15,
+      "leading": 24,
+      "tracking": 0,
+      "direction": "vertical-rl",
+      "align": "start",
+      "wrap": "normal",
+      "ot": {},
+      "text": "12월 21일  밤 11시 57분\n밤 열두 시, 막차가 한강을 건넜다. 차창에 비친 얼굴 너머로 아파트의 불빛이 길게 이어진다. 다리를 건너는 3분 동안 맞은편 전동차가 지나가고 강물 위의 불빛이 두 줄로 갈라졌다. 다음 역에서 내릴 사람이 하나둘 자리에서 일어났다.",
+      "axes": {
+        "wght": 650
+      },
+      "digits": 2
+    }
+  ]
+}
