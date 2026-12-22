@@ -10,4 +10,6 @@ MW Proof에 포함한 외부 코드와 데이터의 라이선스 전문은 플�
 | Emscripten | WebAssembly 빌드와 런타임 | [Emscripten](MW%20Proof/MW%20Proof.glyphsPlugin/Contents/Resources/vendor/Emscripten-LICENSE.txt) |
 | Unicode 17.0.0 | 세로쓰기 문자 방향 데이터 | [Unicode](MW%20Proof/MW%20Proof.glyphsPlugin/Contents/Resources/vendor/Unicode-LICENSE.txt) |
 
-세로쓰기 지원을 위해 HarfBuzz를 수정해 빌드했습니다. [패치](MW%20Proof/MW%20Proof.glyphsPlugin/Contents/Resources/vendor/proof.patch)와 [빌드 설명](README.md#설치-및-소스)을 참고하세요.
+The bundled [harfbuzzjs 1.6.4](https://github.com/harfbuzz/harfbuzzjs) uses a custom build of [HarfBuzz 15.0.0](https://github.com/harfbuzz/harfbuzz/tree/15.0.0). To reproduce the vertical shaping changes, apply [proof.patch](MW%20Proof/MW%20Proof.glyphsPlugin/Contents/Resources/vendor/proof.patch) at the HarfBuzz source root with `patch -p1`, append `#undef HB_NO_VERTICAL` to the harfbuzzjs `config-override.h`, and run `make harfbuzz` with Emscripten 4.0.21.
+
+MW Proof uses the [GlyphsSDK general plug-in loader](https://github.com/schriftgestalt/GlyphsSDK/tree/Glyphs3/Python%20Templates/General%20Plugin). The templates and output workflow in [Morisawa Proofing Tool](https://github.com/morisawausa/ProofingTool) informed its design.
