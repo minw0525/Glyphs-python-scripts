@@ -6,7 +6,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 
 
-def make_fixture(path, vrt2_only=False):
+def make_fixture(path, vrt2_only=False, variation=None):
     names = ['ga', 'na', 'da', 'ra', 'ma', 'ba', 'sa', 'a', 'ja', 'cha', 'open', 'close', 'space']
     order = ['.notdef', *names, 'wide', 'tall', 'A', 'V', 'f', 'i', 'fi']
     fb = FontBuilder(1000, isTTF=True)
@@ -72,4 +72,11 @@ def make_fixture(path, vrt2_only=False):
     sub.kernTable = {('A', 'V'): -125}
     kern.kernTables = [sub]
     fb.font['kern'] = kern
+    if variation is not None:
+        from fontTools.ttLib.tables.TupleVariation import TupleVariation
+        fb.setupFvar([('wght', 400, 400, 800, 'Weight')], [])
+        dx, advance = variation
+        points = [(0, 0), (0, 0), (dx, 0), (dx, 0)]
+        metrics = [(0, 0), (advance, 0), (0, 0), (0, 0)]
+        fb.setupGvar({'ga': [TupleVariation({'wght': (0, 1, 1)}, points + metrics)]})
     fb.save(path)

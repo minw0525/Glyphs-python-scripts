@@ -14,6 +14,8 @@ function scriptOf(c){
   return '';
 }
 
+class PatchMismatch extends Error {}
+
 // Shape in font units. The cached results never contain frame coordinates.
 class ProofFont {
   constructor(hb,bytes,tags,legacyKern){
@@ -25,14 +27,54 @@ class ProofFont {
     this.tags=tags;
     this.legacyKern=legacyKern;
     this.paths=new Map();
+    this.patches=new Map();
     this.runs=new Map();
     this.cachedLength=0;
     this.segmenter=new Intl.Segmenter('ko',{granularity:'grapheme'});
   }
+  sameMetrics(id,font,gid){
+    return this.font.glyphHAdvance(id)===font.glyphHAdvance(gid) &&
+           this.font.glyphVAdvance(id)===font.glyphVAdvance(gid) &&
+           String(this.font.glyphVOrigin(id))===String(font.glyphVOrigin(gid));
+  }
+  patch({data,codes,variable}){
+    const hb=this.hb,face=new hb.Face(new hb.Blob(decodeBytes(data)));
+    if(face.upem!==this.em || !codes.length) return false;
+    const font=new hb.Font(face), updates=new Map();
+    for(const code of codes){
+      const id=this.font.nominalGlyph(code),gid=font.nominalGlyph(code);
+      if(!id || !gid || updates.has(id)) return false;
+      if(variable) updates.set(id,{gid});
+      else{
+        if(!this.sameMetrics(id,font,gid)) return false;
+        updates.set(id,{path:font.glyphToPath(gid),ink:font.glyphExtents(gid)});
+      }
+    }
+    if(variable){
+      this.patchFont=font;
+      this.patches=updates;
+      this.location=undefined;
+    }else for(const [id,value] of updates) this.patches.set(id,value);
+    return true;
+  }
+  patchAt(id){
+    const patch=this.patches.get(id);
+    // Only resolve visible outlines, once per glyph at the current frame's location.
+    if(patch && this.patchFont && patch.location!==this.location){
+      const {gid}=patch;
+      if(!this.sameMetrics(id,this.patchFont,gid)) throw new PatchMismatch();
+      patch.path=this.patchFont.glyphToPath(gid);
+      patch.ink=this.patchFont.glyphExtents(gid);
+      patch.location=this.location;
+    }
+    return patch;
+  }
   configure(f,axes){
     const values=axes.map(a=>axisValue(f,a)), key=values.join(',');
     if(key!==this.location){
-      this.font.setVariations(axes.map((a,i)=>new this.hb.Variation(a.tag,values[i])));
+      const variations=axes.map((a,i)=>new this.hb.Variation(a.tag,values[i]));
+      this.font.setVariations(variations);
+      if(this.patchFont) this.patchFont.setVariations(variations);
       this.location=key;
       const {ascender,descender}=this.font.hExtents();
       this.baseline=(ascender+descender)/2;
@@ -160,7 +202,8 @@ class ProofFont {
   punctuationBounds(u){
     const g=u.parts[0];
     if(!g) return;
-    const ink=this.font.glyphExtents(g.id),em=this.em;
+    const patch=this.patchAt(g.id);
+    const ink=patch?patch.ink:this.font.glyphExtents(g.id),em=this.em;
     if(!ink) return;
     if(u.mode==='upright' && !u.rotate){
       const top=g.y-ink.yBearing;
@@ -170,6 +213,8 @@ class ProofFont {
     return [left/em,(left+ink.width)/em];
   }
   path(id){
+    const patch=this.patchAt(id);
+    if(patch) return patch.path;
     if(!this.paths.has(id)){
       if(this.paths.size>=4096) this.paths.clear();
       this.paths.set(id,this.font.glyphToPath(id));

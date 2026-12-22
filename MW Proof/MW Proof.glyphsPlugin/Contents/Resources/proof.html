@@ -157,7 +157,7 @@ body.output,body.output main,body.output #desk,body.output #sheet,body.output #c
 </style>
 <header>
   <b id="family">MW Proof</b><select id="instance" aria-label="인스턴스"></select>
-  <button id="reload" title="⌃⇧⌘R">갱신</button>
+  <button id="reload" title="⌃⇧⌘R · ⌥ 클릭으로 전체 갱신">갱신</button>
   <div class="spacer"></div>
   <button id="setup">판형·판면</button>
   <div class="divider"></div><button id="open">프리셋 열기</button><button id="save">프리셋 저장</button>
@@ -440,11 +440,15 @@ function paint(i){
   Object.assign(copy.style,{position:'absolute',top:(v?0:-extra/2)+'px',left:(v?-extra/2:0)+'px',
     width:v?'calc(100% + '+extra+'px)':'100%',height:v?'100%':'calc(100% + '+extra+'px)'});
   const shown=proofFrame(copy,f);
-  const layout=shaper?layoutFrame(shown,extra):{rows:new Map(),text:''};
-  copy.layout=layout;
-  if(shaper) shaper.render(copy,shown,layout,i);
+  try{
+    copy.layout=shaper?layoutFrame(shown,extra):{rows:new Map(),text:''};
+    if(shaper) shaper.render(copy,shown,copy.layout,i);
+  }catch(err){
+    if(!(err instanceof PatchMismatch) || busy) throw err;
+    return refresh(true,null,true);
+  }
   copy.setAttribute('aria-label',layout.text);
-  el.classList.toggle('over',!!layout.over);
+  el.classList.toggle('over',!!copy.layout.over);
   if(i===selected){inputLines=null;preferredLine=null;syncCaret()}
 }
 function selectedRange(){
@@ -712,12 +716,25 @@ function fail(message){
   if(document.body.classList.contains('output')) endOutput();
   lock(false); notify(message,true);
 }
-function refresh(){
+function refresh(force=false,kind=null,retainSource=false){
   if(busy) return;
+  force=force || !valid;
   valid=false; lock(true); notify(tr('폰트 생성 중…'));
-  send('refresh',Math.max(0,$('instance').selectedIndex));
+  send('refresh',$('instance').value,force,kind,retainSource);
 }
-async function loadFace(font){
+function finishRefresh(){
+  valid=true; lock(false); status();
+}
+function patchFace(patch){
+  try{
+    if(shaper.patch(patch)){
+      draw(); finishRefresh();
+      return;
+    }
+  }catch{}
+  send('refresh',$('instance').value,true,null,true);
+}
+async function loadFace(font,kind){
   try{
     const bytes=decodeBytes(font.data);
     shaper=new ProofFont(await engine,bytes,font.tags,font.legacyKern);
@@ -725,12 +742,25 @@ async function loadFace(font){
     axes=font.axes;
     tags=['kern',...font.tags.filter(t=>t!=='kern')];
     $('family').textContent=$('family').title=font.family;
-    $('instance').replaceChildren(...font.names.map(name=>new Option(name)));
-    $('instance').selectedIndex=font.index;
-    axisControls(); featureControls(); valid=true; lock(false); draw();
+    const select=$('instance');
+    select.replaceChildren();
+    let group;
+    for(const [key,label,name] of font.options){
+      if(group?.label!==label){
+        group=document.createElement('optgroup');
+        group.label=label;
+        select.append(group);
+      }
+      const prefix=key.startsWith('v:')?'VF · ':key.startsWith('m:') && font.options.length>1?'M · ':'';
+      group.append(new Option(prefix+name,key));
+    }
+    select.value=font.key;
+    axisControls(); featureControls(); draw(); finishRefresh();
+    if(kind) output(kind);
   }catch(err){fail(tr('폰트를 불러오지 못했습니다.')+' '+err.message)}
 }
-$('reload').onclick=$('instance').onchange=refresh;
+$('reload').onclick=e=>refresh(e.altKey);
+$('instance').onchange=()=>refresh(true);
 let scroll;
 function outputSide(side){
   paper.style.left=-side*page.pw*mm+'px';
@@ -738,6 +768,7 @@ function outputSide(side){
 }
 function output(kind){
   if(!valid || busy) return;
+  if(shaper.patches.size) return refresh(true,kind);
   lock(true);
   window.getSelection().removeAllRanges();
   scroll=[main.scrollLeft,main.scrollTop];
